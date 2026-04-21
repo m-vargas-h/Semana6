@@ -10,9 +10,14 @@ import java.util.stream.Collectors;
 @Repository
 public class VideojuegoRepository {
 
-    // Almacenamiento temporal en ArrayList
+    /**
+     * Lista interna de videojuegos que simula una base de datos en memoria.
+     */
     private List<Videojuego> videojuegos = new ArrayList<>();
 
+    /**
+     * Constructor que inicializa la lista de videojuegos con algunos datos de ejemplo.
+     */
     public VideojuegoRepository() {
         // Poblado interno de datos con títulos de 2026 y precios en CLP
         videojuegos.add(new Videojuego(1, "Clair Obscur: Expedition 33", 65000, "PS5", true));
@@ -22,28 +27,41 @@ public class VideojuegoRepository {
         videojuegos.add(new Videojuego(5, "Silent Hill f", 65000, "PS5", true));
     }
 
-    // Método para listar todos los videojuegos
+    /**
+     * Devuelve la lista completa de videojuegos.
+     * @return {@code List<Videojuego>} con todos los videojuegos disponibles.
+     */
     public List<Videojuego> obtenerTodos() {
         return videojuegos;
     }
 
-    // Método para buscar por ID 
-    // devuelve Optional para evitar NullPointerException
+    /**
+     * Busca un videojuego por su ID.
+     * @param id
+     * @return {@code Optional<Videojuego>} que contiene el videojuego si se encuentra, o vacío si no se encuentra.
+     */
     public Optional<Videojuego> buscarPorId(int id) {
         return videojuegos.stream()
                 .filter(v -> v.getId() == id)
                 .findFirst();
     }
 
-    // Método para buscar por Título 
-    // devuelve Optional para evitar NullPointerException 
+    /**
+     * Busca un videojuego por su título.
+     * @param titulo
+     * @return {@code Optional<Videojuego>} que contiene el videojuego si se encuentra, o vacío si no se encuentra.
+     */
     public Optional<Videojuego> buscarPorTitulo(String titulo) {
         return videojuegos.stream()
                 .filter(v -> v.getTitulo().equalsIgnoreCase(titulo))
                 .findFirst();
     }
 
-    // Método para filtrar por Plataforma
+    /**
+     * Busca videojuegos por plataforma.
+     * @param plataforma
+     * @return {@code List<Videojuego>} que contiene los videojuegos que coinciden con la plataforma dada.
+     */
     public List<Videojuego> buscarPorPlataforma(String plataforma) {
         return videojuegos.stream()
                 .filter(v -> v.getPlataforma().equalsIgnoreCase(plataforma))

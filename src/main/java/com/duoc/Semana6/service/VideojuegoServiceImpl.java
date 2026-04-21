@@ -12,29 +12,46 @@ import java.util.Optional;
 @Service
 public class VideojuegoServiceImpl implements VideojuegoService {
 
-    // Inyección de dependencia del repositorio
+    /**
+     * Inyección del repositorio de videojuegos para acceder a los datos.
+     */
     @Autowired
     private VideojuegoRepository videojuegoRepository;
 
-    // Devuelve la lista completa de videojuegos desde el repositorio
+    /**
+     * Lista todos los videojuegos disponibles utilizando el repositorio.
+     * @return Lista de videojuegos.
+     */
     @Override
     public List<Videojuego> listarVideojuegos() {
         return videojuegoRepository.obtenerTodos();
     }
 
-    // Busca un videojuego por su ID a través del repositorio
+    /**
+     * Busca un videojuego por su ID a través del repositorio.
+     * @param id ID del videojuego a buscar.
+     * @return Optional que contiene el videojuego si se encuentra, o vacío si no se encuentra.
+     */
     @Override
     public Optional<Videojuego> buscarVideojuego(int id) {
         return videojuegoRepository.buscarPorId(id);
     }
 
-    // Busca un videojuego por su título
+    /**
+     * Busca un videojuego por su título.
+     * @param titulo Título del videojuego a buscar.
+     * @return Optional que contiene el videojuego si se encuentra, o vacío si no se encuentra.
+     */
     @Override
     public Optional<Videojuego> buscarVideojuegoPorTitulo(String titulo) {
         return videojuegoRepository.buscarPorTitulo(titulo);
     }
 
-    // Filtra y retorna los videojuegos disponibles para una plataforma específica
+    /**
+     * Listar videojuegos filtrados por plataforma.
+     * @param plataforma Plataforma por la que filtrar los videojuegos.
+     * @return Lista de videojuegos que coinciden con la plataforma dada.
+     */
     @Override
     public List<Videojuego> listarVideojuegosPorPlataforma(String plataforma) {
         return videojuegoRepository.buscarPorPlataforma(plataforma);

@@ -97,6 +97,22 @@ Una vez iniciado el servidor, la API estará disponible en:
 ```
 http://127.0.0.1:8080/api/videojuegos
 ```
+## Documentación Javadoc
+
+El proyecto incluye comentarios Javadoc en todas las capas de la arquitectura. Para generar la documentación ejecutar:
+
+```powershell
+.\mvnw javadoc:javadoc
+```
+
+Una vez generada, abrir el archivo `index.html` en el navegador:
+target\reports\apidocs\index.html
+
+O directamente desde PowerShell:
+
+```powershell
+start target\reports\apidocs\index.html
+```
 
 ## Datos precargados
 

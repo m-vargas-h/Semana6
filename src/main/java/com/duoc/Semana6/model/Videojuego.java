@@ -2,18 +2,32 @@ package com.duoc.Semana6.model;
 
 public class Videojuego {
     
-    // Atributos solicitados
+    /**
+     * Clase modelo para representar un videojuego. 
+     * Contiene atributos básicos como id, título, precio, plataforma y disponibilidad.
+     */
     private int id;
     private String titulo;
     private int precio;
     private String plataforma;
     private boolean disponibilidad;
 
-    // Constructor vacío (necesario para Spring/JPA aunque no usemos BD real aún)
+    /**
+     * Constructor vacío necesario para frameworks como Spring o JPA, aunque en este caso no se esté
+     *  utilizando una base de datos real. Permite crear instancias de Videojuego sin necesidad de 
+     * proporcionar todos los datos de inmediato.
+     */
     public Videojuego() {
     }
 
-    // Constructor con parámetros para facilitar la carga de datos
+    /**
+     * Constructor con parámetros para inicializar un videojuego con todos sus atributos.
+     * @param id                Identificador único del videojuego.
+     * @param titulo            Título del videojuego.
+     * @param precio            Precio del videojuego.
+     * @param plataforma        Plataforma en la que está disponible el videojuego (por ejemplo, PC, PS5, Xbox).
+     * @param disponibilidad    Indica si el videojuego está disponible para su compra o no.
+     */
     public Videojuego(int id, String titulo, int precio, String plataforma, boolean disponibilidad) {
         this.id = id;
         this.titulo = titulo;

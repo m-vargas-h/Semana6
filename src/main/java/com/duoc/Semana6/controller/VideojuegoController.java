@@ -16,18 +16,27 @@ import java.util.List;
 @RequestMapping("/api/videojuegos")
 public class VideojuegoController {
 
-    // Inyección de dependencia del servicio
+    /**
+     * El servicio de videojuegos que proporciona la lógica de negocio para gestionar el catálogo de videojuegos.
+     */
     @Autowired
     private VideojuegoService videojuegoService;
 
-    // GET /api/videojuegos -> lista todos los videojuegos
+    /**
+     * Endpoint para listar todos los videojuegos disponibles en el catálogo.
+     * @return ResponseEntity con la lista de videojuegos y estado HTTP 200 OK
+     */
     @GetMapping
     public ResponseEntity<List<Videojuego>> listarVideojuegos() {
         List<Videojuego> videojuegos = videojuegoService.listarVideojuegos();
         return ResponseEntity.ok(videojuegos);
     }
 
-    // GET /api/videojuegos/{id} -> busca un videojuego por ID
+    /**
+     * Busca un videojuego por su ID.
+     * @param id
+     * @return ResponseEntity con el videojuego encontrado o 404 si no se encuentra
+     */
     @GetMapping("/{id}")
     public ResponseEntity<Videojuego> buscarVideojuego(@PathVariable int id) {
         return videojuegoService.buscarVideojuego(id)
@@ -35,7 +44,11 @@ public class VideojuegoController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // GET /api/videojuegos/titulo/{titulo} -> busca un videojuego por título
+    /**
+     * Busca un videojuego por su título.
+     * @param titulo El título del videojuego a buscar
+     * @return ResponseEntity con el videojuego encontrado o 404 si no se encuentra
+     */
     @GetMapping("/titulo/{titulo}")
     public ResponseEntity<Videojuego> buscarVideojuegoPorTitulo(@PathVariable String titulo) {
         return videojuegoService.buscarVideojuegoPorTitulo(titulo)
@@ -43,7 +56,11 @@ public class VideojuegoController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // GET /api/videojuegos/plataforma/{plataforma} -> filtra videojuegos por plataforma
+    /**
+     * Endpoint para listar videojuegos por plataforma.
+     * @param plataforma La plataforma por la cual filtrar los videojuegos (e.g., "PC", "PlayStation", "Xbox")
+     * @return ResponseEntity con la lista de videojuegos que coinciden con la plataforma y estado HTTP 200 OK
+     */
     @GetMapping("/plataforma/{plataforma}")
     public ResponseEntity<List<Videojuego>> listarVideojuegosPorPlataforma(@PathVariable String plataforma) {
         List<Videojuego> videojuegos = videojuegoService.listarVideojuegosPorPlataforma(plataforma);
